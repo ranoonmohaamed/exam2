@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YummyExam — Clone</title>
+  <style>
+    :root{--accent:#ff6b6b;--bg:#0f1724;--card:#0b1220;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#071122 0%,#071a1f 100%);color:#e6eef8}
+    .wrap{min-height:100vh;display:grid;grid-template-columns:320px 1fr}
+    /* SIDE NAV */
+    .sidenav{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px);padding:26px 20px;border-right:1px solid rgba(255,255,255,0.03)}
+    .logo{font-weight:700;letter-spacing:1px;color:var(--accent);font-size:20px;margin-bottom:18px}
+    .menu{list-style:none;padding:0;margin:0}
+    .menu li{margin:12px 0;opacity:0;transform:translateX(-16px);animation:enter .45s forwards;}
+    .menu li:nth-child(1){animation-delay:.05s}
+    .menu li:nth-child(2){animation-delay:.12s}
+    .menu li:nth-child(3){animation-delay:.19s}
+    .menu li:nth-child(4){animation-delay:.26s}
+    .menu li:nth-child(5){animation-delay:.33s}
+    @keyframes enter{to{opacity:1;transform:none}}
+    .link{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;color:#cfe7ff;text-decoration:none}
+    .link:hover{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));transform:translateX(4px)}
+    .section{padding:28px}
+    header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .title{font-size:28px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
+    .search-group{display:flex;gap:10px;flex-wrap:wrap}
+    .input{background:var(--card);border:1px solid rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;color:#dff0ff;min-width:160px}
+    button.btn{background:var(--accent);border:none;color:white;padding:10px 12px;border-radius:8px;cursor:pointer}
+    footer{padding:18px;text-align:center;color:#9fb7d4;font-size:13px;border-top:1px solid rgba(255,255,255,0.02)}
+    /* responsive */
+    @media (max-width:820px){.wrap{grid-template-columns:1fr}.sidenav{display:flex;overflow:auto;padding:12px}.section{padding:16px}}
+    /* small helpers */
+    .muted{color:#9fb7d4;font-size:13px}
+    .meal-img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .meal-title{margin:8px 0 0;font-weight:600}
+    .tags{font-size:13px;color:#9fb7d4;margin-top:6px}
+    .flex{display:flex;gap:12px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidenav">
+      <div class="logo">YUMMY — Exam</div>
+      <ul class="menu">
+        <li><a class="link" href="#search">🔎 Search</a></li>
+        <li><a class="link" href="#categories">📚 Categories</a></li>
+        <li><a class="link" href="#area">🌍 Area</a></li>
+        <li><a class="link" href="#ingredients">🧂 Ingredients</a></li>
+        <li><a class="link" href="#contact">✉️ Contact Us</a></li>
+      </ul>
+      <div style="margin-top:22px" class="muted">Tip: try searching "Arrabiata" or "Chicken"</div>
+    </aside>
+
+    <main>
+      <header>
+        <div class="title">YummyExam — Recipes</div>
+        <div class="muted">Copyright © 2019 All Rights Reserved.</div>
+      </header>
+
+      <section class="section" id="search">
+        <div class="card">
+          <h3>Search</h3>
+          <p class="muted">Two input search: by meal name, or by first letter</p>
+          <div class="search-group" style="margin-top:12px">
+            <input id="searchName" class="input" placeholder="Search by meal name (e.g. Arrabiata)" />
+            <input id="searchLetter" class="input" maxlength="1" placeholder="Search by first letter (e.g. a)" />
+            <button id="doSearch" class="btn">Search</button>
+            <button id="random" class="btn" style="background:#1f9aa7">Random</button>
+          </div>
+        </div>
+
+        <div class="grid" id="results" style="margin-top:18px"></div>
+      </section>
+
+      <section class="section" id="categories">
+        <div class="card">
+          <h3>Categories</h3>
+          <p class="muted">Click a category to load meals.</p>
+          <div id="catList" class="flex" style="margin-top:12px;flex-wrap:wrap"></div>
+        </div>
+      </section>
+
+      <section class="section" id="area">
+        <div class="card">
+          <h3>Area (Origin)</h3>
+          <p class="muted">Filter meals by area (country).</p>
+          <div id="areaList" class="flex" style="margin-top:12px;flex-wrap:wrap"></div>
+        </div>
+      </section>
+
+      <section class="section" id="ingredients">
+        <div class="card">
+          <h3>Ingredients</h3>
+          <p class="muted">Click an ingredient to see meals that use it.</p>
+          <div id="ingList" class="flex" style="margin-top:12px;flex-wrap:wrap"></div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="card">
+          <h3>Contact Us</h3>
+          <form id="contactForm" style="display:grid;gap:8px;margin-top:10px">
+            <input class="input" id="name" placeholder="Your name" required />
+            <input class="input" id="email" placeholder="Email" required />
+            <textarea class="input" id="message" placeholder="Message" style="height:90px" required></textarea>
+            <button type="submit" class="btn">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <footer>Built for the YummyExam exercise</footer>
+    </main>
+  </div>
+
+  <script>
+    // Lightweight reproduction using themealdb public API
+    const resultsEl = document.getElementById('results');
+    const catList = document.getElementById('catList');
+    const areaList = document.getElementById('areaList');
+    const ingList = document.getElementById('ingList');
+
+    async function fetchJSON(url){
+      try{const res=await fetch(url);return await res.json()}catch(e){console.error(e);return null}
+    }
+
+    function renderMeals(meals){
+      resultsEl.innerHTML='';
+      if(!meals){resultsEl.innerHTML='<div class="muted">No meals found.</div>';return}
+      for(const m of meals){
+        const card=document.createElement('div');card.className='card';
+        card.innerHTML=`
+          <img class="meal-img" src="${m.strMealThumb}" alt="${m.strMeal}"/>
+          <div class="meal-title">${m.strMeal}</div>
+          <div class="tags">${m.strArea || ''} • ${m.strCategory || ''}</div>
+        `;
+        card.addEventListener('click',()=>showDetails(m.idMeal));
+        resultsEl.appendChild(card);
+      }
+    }
+
+    async function searchByName(name){
+      if(!name) return renderMeals(null);
+      const j = await fetchJSON(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(name)}`);
+      renderMeals(j && j.meals);
+    }
+    async function searchByLetter(letter){
+      if(!letter) return renderMeals(null);
+      const j = await fetchJSON(`https://www.themealdb.com/api/json/v1/1/search.php?f=${encodeURIComponent(letter)}`);
+      renderMeals(j && j.meals);
+    }
+    async function loadCategories(){
+      const j = await fetchJSON('https://www.themealdb.com/api/json/v1/1/list.php?c=list');
+      catList.innerHTML='';
+      if(!j||!j.meals) return;
+      j.meals.slice(0,12).forEach(c=>{
+        const btn=document.createElement('button');btn.className='btn';btn.style.background='transparent';btn.style.border='1px solid rgba(255,255,255,0.05)';btn.style.color='inherit';btn.style.padding='8px 10px';btn.style.borderRadius='8px';btn.textContent=c.strCategory;
+        btn.addEventListener('click',()=>loadByCategory(c.strCategory));
+        catList.appendChild(btn);
+      })
+    }
+    async function loadByCategory(cat){
+      const j = await fetchJSON(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${encodeURIComponent(cat)}`);
+      renderMeals(j && j.meals);
+    }
+    async function loadAreas(){
+      const j = await fetchJSON('https://www.themealdb.com/api/json/v1/1/list.php?a=list');
+      areaList.innerHTML='';if(!j||!j.meals) return;
+      j.meals.slice(0,12).forEach(a=>{const b=document.createElement('button');b.className='btn';b.style.background='transparent';b.style.border='1px solid rgba(255,255,255,0.05)';b.style.padding='8px 10px';b.style.borderRadius='8px';b.textContent=a.strArea;b.addEventListener('click',()=>loadByArea(a.strArea));areaList.appendChild(b)})
+    }
+    async function loadByArea(area){
+      const j = await fetchJSON(`https://www.themealdb.com/api/json/v1/1/filter.php?a=${encodeURIComponent(area)}`);
+      renderMeals(j && j.meals);
+    }
+    async function loadIngredients(){
+      const j = await fetchJSON('https://www.themealdb.com/api/json/v1/1/list.php?i=list');
+      ingList.innerHTML='';if(!j||!j.meals) return;
+      j.meals.slice(0,18).forEach(i=>{const b=document.createElement('button');b.className='btn';b.style.background='transparent';b.style.border='1px solid rgba(255,255,255,0.04)';b.style.padding='8px 10px';b.style.borderRadius='8px';b.textContent=i.strIngredient;b.addEventListener('click',()=>loadByIngredient(i.strIngredient));ingList.appendChild(b)})
+    }
+    async function loadByIngredient(ing){
+      const j = await fetchJSON(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(ing)}`);
+      renderMeals(j && j.meals);
+    }
+    async function showDetails(id){
+      const j = await fetchJSON(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
+      const meal = j && j.meals && j.meals[0];
+      if(!meal) return alert('Meal not found');
+      const html = `\n        <h2>${meal.strMeal}</h2>\n        <img src="${meal.strMealThumb}" style="max-width:360px;border-radius:8px;display:block;margin:12px 0" />\n        <div class=\"muted\">${meal.strArea} • ${meal.strCategory}</div>\n        <p style=\"margin-top:12px;line-height:1.5\">${meal.strInstructions.slice(0,800)}...</p>\n        <a href=${meal.strSource || '#'} target=\"_blank\">Source</a>\n      `;
+      const w = window.open('','meal','width=520,height=640,scrollbars=yes');
+      w.document.body.style.background='#02121a';w.document.body.style.color='#e6eef8';w.document.body.style.fontFamily='Inter,Arial,Helvetica';w.document.body.innerHTML=html;
+    }
+
+    document.getElementById('doSearch').addEventListener('click',()=>{
+      const name=document.getElementById('searchName').value.trim();
+      const letter=document.getElementById('searchLetter').value.trim();
+      if(name) searchByName(name);
+      else if(letter) searchByLetter(letter[0]);
+      else alert('Enter a name or first letter');
+    });
+    document.getElementById('random').addEventListener('click', async ()=>{
+      const j = await fetchJSON('https://www.themealdb.com/api/json/v1/1/random.php');
+      renderMeals(j && j.meals);
+    });
+
+    // contact form simple handler
+    document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();alert('Thanks! Message sent (demo).');e.target.reset()});
+
+    // init
+    loadCategories();loadAreas();loadIngredients();
+  </script>
+</body>
+</html>
